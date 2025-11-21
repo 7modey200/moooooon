@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>خمّن الأغنية</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <style>
+        :root {
+            --pink-50: #fdf2f8;
+            --pink-100: #fce7f3;
+            --pink-200: #fbcfe8;
+            --pink-300: #f9a8d4;
+            --pink-400: #f472b6;
+            --pink-500: #ec4899;
+            --pink-600: #db2777;
+            --purple-50: #faf5ff;
+            --purple-100: #f3e8ff;
+            --purple-200: #e9d5ff;
+            --purple-300: #d8b4fe;
+            --purple-400: #c084fc;
+            --purple-500: #a855f7;
+            --purple-600: #9333ea;
+            --rose-50: #fff1f2;
+            --rose-100: #ffe4e6;
+            --rose-200: #fecdd3;
+            --rose-300: #fda4af;
+            --rose-400: #fb7185;
+            --rose-500: #f43f5e;
+            --rose-600: #e11d48;
+            --slate-600: #475569;
+            --slate-700: #334155;
+            --slate-800: #1e293b;
+            --green-500: #22c55e;
+            --red-500: #ef4444;
+            --white: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(to bottom right, var(--pink-50), var(--purple-50), var(--rose-50));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+            direction: rtl;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 800px;
+            text-align: center;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(20px);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+            border: none;
+            padding: 3rem;
+            border-radius: 1.5rem;
+            border: 2px solid var(--pink-200);
+        }
+
+        .card.wrong {
+            border-color: var(--red-500);
+        }
+
+        h1 {
+            font-size: 3rem;
+            font-weight: bold;
+            margin-bottom: 2rem;
+            background: linear-gradient(to left, var(--pink-600), var(--purple-500), var(--rose-500));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        @media (min-width: 768px) {
+            h1 {
+                font-size: 3.75rem;
+            }
+        }
+
+        .emoji-container {
+            font-size: 6rem;
+            margin-bottom: 1.5rem;
+        }
+
+        @media (min-width: 768px) {
+            .emoji-container {
+                font-size: 8rem;
+            }
+        }
+
+        .pulse {
+            animation: pulse 2s infinite alternate;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            100% { transform: scale(1.1); }
+        }
+
+        .text-xl {
+            font-size: 1.25rem;
+            line-height: 1.75rem;
+        }
+
+        .text-2xl {
+            font-size: 1.5rem;
+            line-height: 2rem;
+        }
+
+        .text-3xl {
+            font-size: 1.875rem;
+            line-height: 2.25rem;
+        }
+
+        .text-4xl {
+            font-size: 2.25rem;
+            line-height: 2.5rem;
+        }
+
+        .text-5xl {
+            font-size: 3rem;
+            line-height: 1;
+        }
+
+        .text-slate-600 {
+            color: var(--slate-600);
+        }
+
+        .text-purple-600 {
+            color: var(--purple-600);
+        }
+
+        .text-slate-800 {
+            color: var(--slate-800);
+        }
+
+        .font-medium {
+            font-weight: 500;
+        }
+
+        .font-bold {
+            font-weight: bold;
+        }
+
+        .mb-3 {
+            margin-bottom: 0.75rem;
+        }
+
+        .mb-4 {
+            margin-bottom: 1rem;
+        }
+
+        .mb-6 {
+            margin-bottom: 1.5rem;
+        }
+
+        .mb-8 {
+            margin-bottom: 2rem;
+        }
+
+        .mb-12 {
+            margin-bottom: 3rem;
+        }
+
+        .mt-12 {
+            margin-top: 3rem;
+        }
+
+        .btn {
+            background: linear-gradient(to left, var(--pink-500), var(--purple-500));
+            color: white;
+            padding: 1.5rem 3rem;
+            border-radius: 1rem;
+            font-size: 1.25rem;
+            font-weight: bold;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .btn:hover {
+            background: linear-gradient(to left, var(--pink-600), var(--purple-600));
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+            transform: scale(1.05);
+        }
+
+        .btn:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .btn-choice {
+            width: 100%;
+            height: 5rem;
+            font-size: 1.5rem;
+            font-weight: bold;
+            border-radius: 1rem;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s;
+            border: 2px solid var(--pink-200);
+            background: white;
+            color: var(--slate-800);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.75rem;
+        }
+
+        .btn-choice:hover {
+            background: var(--pink-50);
+            border-color: var(--pink-400);
+            transform: scale(1.05);
+        }
+
+        .btn-choice.correct {
+            background: var(--green-500);
+            color: white;
+            border-color: var(--green-500);
+        }
+
+        .btn-choice.incorrect {
+            background: var(--red-500);
+            color: white;
+            border-color: var(--red-500);
+        }
+
+        .space-y-4 > * + * {
+            margin-top: 1rem;
+        }
+
+        .flex {
+            display: flex;
+        }
+
+        .justify-center {
+            justify-content: center;
+        }
+
+        .items-center {
+            align-items: center;
+        }
+
+        .gap-2 {
+            gap: 0.5rem;
+        }
+
+        .gap-3 {
+            gap: 0.75rem;
+        }
+
+        .w-16 {
+            width: 4rem;
+        }
+
+        .h-16 {
+            height: 4rem;
+        }
+
+        .w-32 {
+            width: 8rem;
+        }
+
+        .h-32 {
+            height: 8rem;
+        }
+
+        .w-48 {
+            width: 12rem;
+        }
+
+        .h-48 {
+            height: 12rem;
+        }
+
+        .mx-auto {
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .rounded-full {
+            border-radius: 9999px;
+        }
+
+        .rounded-2xl {
+            border-radius: 1rem;
+        }
+
+        .rounded-3xl {
+            border-radius: 1.5rem;
+        }
+
+        .bg-gradient-to-l {
+            background: linear-gradient(to left, var(--pink-400), var(--purple-400), var(--rose-400));
+        }
+
+        .bg-gradient-to-l-text {
+            background: linear-gradient(to left, var(--pink-600), var(--purple-500), var(--rose-500));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .bg-pink-100 {
+            background-color: var(--pink-100);
+        }
+
+        .bg-purple-100 {
+            background-color: var(--purple-100);
+        }
+
+        .bg-gradient-pink-purple {
+            background: linear-gradient(to left, var(--pink-100), var(--purple-100));
+        }
+
+        .bg-gradient-pink-purple-50 {
+            background: linear-gradient(to left, var(--pink-50), var(--purple-50));
+        }
+
+        .border-pink-200 {
+            border-color: var(--pink-200);
+        }
+
+        .border-pink-300 {
+            border-color: var(--pink-300);
+        }
+
+        .border-pink-400 {
+            border-color: var(--pink-400);
+        }
+
+        .border-r-4 {
+            border-right-width: 4px;
+        }
+
+        .p-6 {
+            padding: 1.5rem;
+        }
+
+        .p-8 {
+            padding: 2rem;
+        }
+
+        .px-6 {
+            padding-left: 1.5rem;
+            padding-right: 1.5rem;
+        }
+
+        .py-3 {
+            padding-top: 0.75rem;
+            padding-bottom: 0.75rem;
+        }
+
+        .inline-flex {
+            display: inline-flex;
+        }
+
+        .leading-relaxed {
+            line-height: 1.625;
+        }
+
+        .object-cover {
+            object-fit: cover;
+        }
+
+        .border-4 {
+            border-width: 4px;
+        }
+
+        .shake {
+            animation: shake 0.5s;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            10%, 30%, 50%, 70%, 90% { transform: translateX(-10px); }
+            20%, 40%, 60%, 80% { transform: translateX(10px); }
+        }
+
+        .animate-pulse {
+            animation: pulse 2s infinite;
+        }
+
+        .stars-container {
+            display: flex;
+            justify-content: center;
+            gap: 0.75rem;
+            margin-top: 3rem;
+        }
+
+        .star {
+            color: var(--pink-400);
+            font-size: 1rem;
+        }
+
+        .sparkles-container {
+            display: flex;
+            justify-content: center;
+            gap: 0.75rem;
+            margin-top: 3rem;
+        }
+
+        .sparkle {
+            color: var(--pink-500);
+            font-size: 1.25rem;
+        }
+
+        .lyrics-container {
+            background: linear-gradient(to left, var(--pink-50), var(--purple-50));
+            padding: 1.5rem;
+            border-radius: 1rem;
+            border-right: 4px solid var(--pink-400);
+            margin-bottom: 1.5rem;
+        }
+
+        .screen {
+            display: none;
+        }
+
+        .screen.active {
+            display: block;
+        }
+
+        .fade-in {
+            animation: fadeIn 0.5s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .slide-in {
+            animation: slideIn 0.5s ease-in-out;
+        }
+
+        @keyframes slideIn {
+            from { transform: translateY(20px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .scale-in {
+            animation: scaleIn 0.5s ease-in-out;
+        }
+
+        @keyframes scaleIn {
+            from { transform: scale(0.9); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+        
+        .audio-note {
+            background: var(--pink-100);
+            padding: 0.75rem;
+            border-radius: 0.5rem;
+            margin-top: 1rem;
+            font-size: 0.9rem;
+            color: var(--slate-700);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- شاشة الإيموجي -->
+        <div id="emojis-screen" class="screen active">
+            <h1 class="slide-in">خمّن الأغنية</h1>
+
+            <div class="slide-in mb-12">
+                <div class="card">
+                    <div class="emoji-container pulse" id="emojis">🌙✨💛</div>
+                    <p class="text-2xl text-slate-600 font-medium">من المغني؟</p>
+                </div>
+            </div>
+
+            <div class="slide-in">
+                <button id="start-btn" class="btn">
+                    ابدأ التخمين
+                    <i class="fas fa-music"></i>
+                </button>
+            </div>
+
+            <div class="stars-container">
+                <div class="star"><i class="fas fa-star"></i></div>
+                <div class="star"><i class="fas fa-star"></i></div>
+                <div class="star"><i class="fas fa-star"></i></div>
+                <div class="star"><i class="fas fa-star"></i></div>
+                <div class="star"><i class="fas fa-star"></i></div>
+            </div>
+        </div>
+
+        <!-- شاشة الاختيارات -->
+        <div id="choices-screen" class="screen">
+            <div class="text-center mb-8">
+                <div class="emoji-container pulse mb-6">🌙✨💛</div>
+                <h2 class="text-4xl font-bold text-slate-800 mb-4">اختر المغني</h2>
+                <p class="text-xl text-purple-600">من صاحب هذه الأغنية؟</p>
+            </div>
+
+            <div class="space-y-4" id="choices-container">
+                <!-- سيتم إضافة الخيارات ديناميكيًا -->
+            </div>
+        </div>
+
+        <!-- شاشة الإجابة الخاطئة -->
+        <div id="wrong-screen" class="screen">
+            <div class="card wrong">
+                <div class="emoji-container">❌</div>
+                <h2 class="text-5xl font-bold text-red-500 mb-4">غلط!</h2>
+                <p class="text-2xl text-slate-600">حاول مرة أخرى</p>
+            </div>
+        </div>
+
+        <!-- شاشة الفوز -->
+        <div id="won-screen" class="screen">
+            <div class="mb-8">
+                <div class="w-32 h-32 mx-auto rounded-full bg-gradient-to-l flex items-center justify-center shadow-2xl">
+                    <i class="fas fa-trophy text-white text-4xl"></i>
+                </div>
+            </div>
+
+            <h1 class="text-5xl md:text-6xl font-bold mb-3 bg-gradient-to-l-text">صح! 🎉</h1>
+
+            <p class="text-2xl md:text-3xl font-bold text-purple-600 mb-8">
+                لو عرفت الأغنية الصحيحة هذي إهداء لك ✨💕
+            </p>
+
+            <div class="mb-8">
+                <div class="card">
+                    <div class="mb-6">
+                        <img 
+                            src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=400&h=400&fit=crop"
+                            alt="عمرو دياب"
+                            class="w-48 h-48 mx-auto rounded-full shadow-2xl object-cover mb-6 border-4 border-pink-400"
+                        />
+                        <h2 class="text-4xl font-bold text-slate-800 mb-3">عمرو دياب</h2>
+                        <div class="inline-flex items-center gap-2 bg-gradient-pink-purple px-6 py-3 rounded-full mb-6 border-2 border-pink-300">
+                            <i class="fas fa-volume-up text-pink-600 animate-pulse"></i>
+                            <span class="text-2xl font-bold bg-gradient-to-l-text">قمر</span>
+                        </div>
+                    </div>
+
+                    <div class="lyrics-container">
+                        <p class="text-xl text-slate-700 leading-relaxed font-medium mb-2">يا قمر يا قمر حبيبي والله ما قدر</p>
+                        <p class="text-xl text-slate-700 leading-relaxed font-medium mb-2">أوصف جمالك أنا ولا أقدر</p>
+                        <p class="text-xl text-slate-700 leading-relaxed font-medium">يا أحلى حبيبي يا قمر</p>
+                    </div>
+
+                    <div class="flex items-center justify-center gap-2 text-lg text-slate-600 mb-4">
+                        <i class="fas fa-heart text-pink-500 animate-pulse"></i>
+                        <span>أغنية رومانسية رائعة</span>
+                        <i class="fas fa-heart text-pink-500 animate-pulse"></i>
+                    </div>
+
+                    <audio id="audio-player" controls class="w-full mt-4">
+                        <source src="https://soundcloud.com/user-123456789/amr-diab-qamar" type="audio/mpeg">
+                        متصفحك لا يدعم تشغيل الصوتيات.
+                    </audio>
+                    
+                    <div class="audio-note">
+                        <i class="fas fa-info-circle"></i>
+                        إذا لم تعمل الأغنية، جرب فتح اللعبة في متصفح مختلف أو ابحث عن "عمرو دياب - قمر" على يوتيوب
+                    </div>
+                </div>
+            </div>
+
+            <button id="play-again-btn" class="btn">
+                العب مرة أخرى
+                <i class="fas fa-heart animate-pulse"></i>
+            </button>
+
+            <div class="sparkles-container">
+                <div class="sparkle"><i class="fas fa-sparkles"></i></div>
+                <div class="sparkle"><i class="fas fa-sparkles"></i></div>
+                <div class="sparkle"><i class="fas fa-sparkles"></i></div>
+                <div class="sparkle"><i class="fas fa-sparkles"></i></div>
+                <div class="sparkle"><i class="fas fa-sparkles"></i></div>
+                <div class="sparkle"><i class="fas fa-sparkles"></i></div>
+                <div class="sparkle"><i class="fas fa-sparkles"></i></div>
+                <div class="sparkle"><i class="fas fa-sparkles"></i></div>
+                <div class="sparkle"><i class="fas fa-sparkles"></i></div>
+                <div class="sparkle"><i class="fas fa-sparkles"></i></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // بيانات الأغنية
+        const song = {
+            emojis: '🌙✨💛',
+            name: 'قمر',
+            correctSinger: 'عمرو دياب',
+            singers: ['محمد عبده', 'عمرو دياب', 'تامر حسني'],
+            image: 'https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=400&h=400&fit=crop',
+            // رابط SoundCloud تجريبي لأغنية قمر (قد تحتاج لتحديثه)
+            audioUrl: 'https://soundcloud.com/user-123456789/amr-diab-qamar',
+            lyrics: [
+                'يا قمر يا قمر حبيبي والله ما قدر',
+                'أوصف جمالك أنا ولا أقدر',
+                'يا أحلى حبيبي يا قمر'
+            ]
+        };
+
+        // عناصر DOM
+        const emojisScreen = document.getElementById('emojis-screen');
+        const choicesScreen = document.getElementById('choices-screen');
+        const wrongScreen = document.getElementById('wrong-screen');
+        const wonScreen = document.getElementById('won-screen');
+        const startBtn = document.getElementById('start-btn');
+        const choicesContainer = document.getElementById('choices-container');
+        const playAgainBtn = document.getElementById('play-again-btn');
+        const audioPlayer = document.getElementById('audio-player');
+
+        // تهيئة اللعبة
+        function initGame() {
+            // إضافة النجوم المتحركة
+            animateStars();
+            
+            // إضافة الومضات المتحركة
+            animateSparkles();
+            
+            // محاولة تحميل الأغنية مسبقًا
+            preloadAudio();
+        }
+
+        // محاولة تحميل الأغنية مسبقًا
+        function preloadAudio() {
+            audioPlayer.load();
+        }
+
+        // التحويل بين الشاشات
+        function showScreen(screen) {
+            // إخفاء جميع الشاشات
+            emojisScreen.classList.remove('active');
+            choicesScreen.classList.remove('active');
+            wrongScreen.classList.remove('active');
+            wonScreen.classList.remove('active');
+            
+            // إظهار الشاشة المطلوبة
+            screen.classList.add('active');
+            
+            // إضافة تأثيرات الحركة
+            screen.classList.add('fade-in');
+            setTimeout(() => {
+                screen.classList.remove('fade-in');
+            }, 500);
+        }
+
+        // عرض خيارات المغنيين
+        function renderChoices() {
+            choicesContainer.innerHTML = '';
+            
+            song.singers.forEach((singer, index) => {
+                const button = document.createElement('button');
+                button.className = 'btn-choice';
+                button.textContent = singer;
+                
+                // إضافة أيقونة إذا كان الخيار صحيح أو خاطئ
+                const icon = document.createElement('i');
+                icon.className = singer === song.correctSinger ? 'fas fa-check' : 'fas fa-times';
+                icon.style.marginLeft = '0.75rem';
+                
+                button.addEventListener('click', () => handleSingerChoice(singer, button));
+                
+                choicesContainer.appendChild(button);
+            });
+        }
+
+        // معالجة اختيار المغني
+        function handleSingerChoice(singer, button) {
+            // تعطيل جميع الأزرار
+            const allButtons = document.querySelectorAll('.btn-choice');
+            allButtons.forEach(btn => {
+                btn.disabled = true;
+                btn.style.pointerEvents = 'none';
+            });
+            
+            // التحقق من الإجابة
+            if (singer === song.correctSinger) {
+                button.classList.add('correct');
+                setTimeout(() => {
+                    showScreen(wonScreen);
+                    // محاولة تشغيل الأغنية
+                    playSong();
+                }, 800);
+            } else {
+                button.classList.add('incorrect');
+                setTimeout(() => {
+                    showScreen(wrongScreen);
+                    setTimeout(() => {
+                        showScreen(choicesScreen);
+                        // إعادة تمكين الأزرار
+                        allButtons.forEach(btn => {
+                            btn.disabled = false;
+                            btn.style.pointerEvents = 'auto';
+                            btn.classList.remove('correct', 'incorrect');
+                        });
+                    }, 1500);
+                }, 800);
+            }
+        }
+
+        // محاولة تشغيل الأغنية
+        function playSong() {
+            audioPlayer.play().catch(error => {
+                console.log('تعذر تشغيل الأغنية:', error);
+                // عرض رسالة للمستخدم إذا لم تعمل الأغنية
+                const audioNote = document.querySelector('.audio-note');
+                if (audioNote) {
+                    audioNote.innerHTML = `
+                        <i class="fas fa-exclamation-triangle"></i>
+                        لم نتمكن من تشغيل الأغنية. يمكنك البحث عن "عمرو دياب - قمر" على يوتيوب للاستماع
+                    `;
+                    audioNote.style.background = 'var(--rose-100)';
+                    audioNote.style.color = 'var(--rose-700)';
+                }
+            });
+        }
+
+        // تحريك النجوم
+        function animateStars() {
+            const stars = document.querySelectorAll('.star');
+            stars.forEach((star, index) => {
+                star.style.animation = `float 2s infinite ${index * 0.2}s`;
+            });
+        }
+
+        // تحريك الومضات
+        function animateSparkles() {
+            const sparkles = document.querySelectorAll('.sparkle');
+            sparkles.forEach((sparkle, index) => {
+                sparkle.style.animation = `sparkle 2s infinite ${index * 0.1}s`;
+            });
+        }
+
+        // إضافة أنماط الحركة الديناميكية
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes float {
+                0%, 100% { transform: translateY(0) rotate(0); }
+                50% { transform: translateY(-10px) rotate(180deg); }
+            }
+            
+            @keyframes sparkle {
+                0%, 100% { transform: translateY(0) rotate(0); opacity: 1; }
+                50% { transform: translateY(-20px) rotate(180deg); opacity: 0.5; }
+            }
+        `;
+        document.head.appendChild(style);
+
+        // إضافة مستمعي الأحداث
+        startBtn.addEventListener('click', () => {
+            renderChoices();
+            showScreen(choicesScreen);
+        });
+
+        playAgainBtn.addEventListener('click', () => {
+            audioPlayer.pause();
+            audioPlayer.currentTime = 0;
+            showScreen(emojisScreen);
+        });
+
+        // تهيئة اللعبة عند تحميل الصفحة
+        window.addEventListener('DOMContentLoaded', initGame);
+    </script>
+</body>
+</html>
